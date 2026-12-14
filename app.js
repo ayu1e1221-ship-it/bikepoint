@@ -137,7 +137,7 @@ const BIKES = [
     engine: '97.2 cc',
     insurance: 'Valid till Dec 2026',
     rto: 'UP 44 (Sultanpur)',
-    image: 'assets/bike-splendor.jpg',
+    image: './bike-splendor.jpg',
     description: 'Mint condition Hero Splendor Plus with original paint, smooth engine, both tyres 85%+, and complete verified RC papers.'
   },
   {
@@ -153,7 +153,7 @@ const BIKES = [
     engine: '149.5 cc',
     insurance: 'Valid till Aug 2026',
     rto: 'UP 44 (Sultanpur)',
-    image: 'assets/bike-pulsar.jpg',
+    image: './bike-pulsar.jpg',
     description: 'Well-maintained Bajaj Pulsar 150 Twin Disc with crisp pickup, dual disc brakes, LED tail lamp, and full service history.'
   },
   {
@@ -169,7 +169,7 @@ const BIKES = [
     engine: '109.5 cc',
     insurance: 'Valid till Nov 2026',
     rto: 'UP 44 (Sultanpur)',
-    image: 'assets/bike-activa.jpg',
+    image: './bike-activa.jpg',
     description: 'Single-hand driven Pearl White Honda Activa 6G. Silent start, smooth suspension, great mileage, ready for immediate transfer.'
   },
   {
@@ -185,7 +185,7 @@ const BIKES = [
     engine: '124 cc',
     insurance: 'Valid till Oct 2026',
     rto: 'UP 44 (Sultanpur)',
-    image: 'assets/bike-shine.jpg',
+    image: './bike-shine.jpg',
     description: 'Ultra-smooth 5-speed Honda Shine 125 with alloy wheels, silent ACG starter, and zero mechanical work needed.'
   },
   {
@@ -201,7 +201,7 @@ const BIKES = [
     engine: '159.7 cc',
     insurance: 'Valid till Sep 2026',
     rto: 'UP 44 (Sultanpur)',
-    image: 'assets/bike-apache.jpg',
+    image: './bike-apache.jpg',
     description: 'Sporty white-and-red Apache RTR 160 with ABS, digital console, aggressive throttle response, and clean Sultanpur RC.'
   },
   {
@@ -217,7 +217,7 @@ const BIKES = [
     engine: '349 cc',
     insurance: 'Valid till Jan 2027',
     rto: 'UP 44 (Sultanpur)',
-    image: 'assets/bike-classic350.jpg',
+    image: './bike-classic350.jpg',
     description: 'Showroom-shine Stealth Black Royal Enfield Classic 350 with dual-channel ABS, signature thump, and scratchless tank.'
   }
 ];
@@ -320,7 +320,7 @@ function renderBikes() {
     card.className = 'vehicle-card';
     card.innerHTML = `
       <div class="card-media">
-        <img src="${bike.image}" alt="${bike.name}" loading="lazy" />
+        <img src="${bike.image}" alt="${bike.name}" decoding="async" />
         <span class="sale-badge">For Sale</span>
         ${bike.isTopDeal ? '<span class="deal-tag">★ Top Deal</span>' : ''}
         <button type="button" class="fav-btn ${isLiked ? 'liked' : ''}" aria-label="Save ${bike.name}">
@@ -656,27 +656,54 @@ if (customersTrack) {
   customersTrack.insertAdjacentHTML('beforeend', originalCardsHTML);
 
   let isSliderPaused = false;
+  let isPageScrolling = false;
+  let pageScrollTimer = null;
   let zoomHoldTimer = null;
   let activeZoomCard = null;
   let scrollPos = 0;
-  const SLIDE_SPEED = 0.7; // smooth one-by-one glide speed
+  let cachedHalfWidth = customersTrack.scrollWidth / 2;
+  let frameCounter = 0;
+  const SLIDE_SPEED = 0.65; // smooth one-by-one glide speed
+
+  window.addEventListener(
+    'resize',
+    () => {
+      cachedHalfWidth = customersTrack.scrollWidth / 2;
+    },
+    { passive: true }
+  );
+
+  // Page vertical scroll ke waqt slider ko momentarily pause rakhein taaki 60fps buttery smooth scroll mile
+  window.addEventListener(
+    'scroll',
+    () => {
+      isPageScrolling = true;
+      clearTimeout(pageScrollTimer);
+      pageScrollTimer = setTimeout(() => {
+        isPageScrolling = false;
+      }, 120);
+    },
+    { passive: true }
+  );
 
   function stepCustomerSlider() {
-    const halfWidth = customersTrack.scrollWidth / 2;
-    if (!isSliderPaused && halfWidth > 0) {
+    if (cachedHalfWidth <= 0) {
+      cachedHalfWidth = customersTrack.scrollWidth / 2;
+    }
+
+    if (!isSliderPaused && !isPageScrolling && cachedHalfWidth > 0) {
       scrollPos += SLIDE_SPEED;
-      if (scrollPos >= halfWidth) {
+      if (scrollPos >= cachedHalfWidth) {
         scrollPos = 0;
       }
       customersTrack.scrollLeft = scrollPos;
-    } else {
-      scrollPos = customersTrack.scrollLeft;
-    }
 
-    if (halfWidth > 0 && carouselDots.length > 0) {
-      const ratio = (customersTrack.scrollLeft % halfWidth) / halfWidth;
-      const activeIdx = Math.min(carouselDots.length - 1, Math.floor(ratio * carouselDots.length));
-      carouselDots.forEach((dot, idx) => dot.classList.toggle('active', idx === activeIdx));
+      frameCounter++;
+      if (frameCounter % 12 === 0 && carouselDots.length > 0) {
+        const ratio = (scrollPos % cachedHalfWidth) / cachedHalfWidth;
+        const activeIdx = Math.min(carouselDots.length - 1, Math.floor(ratio * carouselDots.length));
+        carouselDots.forEach((dot, idx) => dot.classList.toggle('active', idx === activeIdx));
+      }
     }
 
     requestAnimationFrame(stepCustomerSlider);
