@@ -321,8 +321,6 @@ function renderBikes() {
     card.innerHTML = `
       <div class="card-media">
         <img src="${bike.image}" alt="${bike.name}" decoding="async" />
-        <span class="sale-badge">For Sale</span>
-        ${bike.isTopDeal ? '<span class="deal-tag">★ Top Deal</span>' : ''}
         <button type="button" class="fav-btn ${isLiked ? 'liked' : ''}" aria-label="Save ${bike.name}">
           <svg viewBox="0 0 24 24" fill="${isLiked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2">
             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
@@ -332,36 +330,21 @@ function renderBikes() {
       <div class="card-content">
         <h3 class="card-title">${bike.name}</h3>
         <div class="card-meta">
-          <span class="meta-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="4" width="18" height="18" rx="2"/>
-              <path d="M16 2v4M8 2v4M3 10h18"/>
-            </svg>
-            ${bike.year}
-          </span>
-          <span class="meta-sep">|</span>
-          <span class="meta-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z"/>
-              <circle cx="12" cy="11" r="2.2"/>
-            </svg>
-            ${bike.km}
-          </span>
+          <span>${bike.year}</span>
+          <span class="meta-sep">&bull;</span>
+          <span>${bike.km}</span>
+        </div>
+        <div class="card-owner-row">
+          <span class="owner-pill">${bike.owner}</span>
         </div>
         <div class="card-bottom">
-          <div class="card-price">${formatINR(bike.price)}</div>
-          <a href="${buildWhatsAppLink(waMsg)}" target="_blank" rel="noopener" class="wa-card-btn" aria-label="WhatsApp about ${bike.name}">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.97.57 3.88 1.65 5.52L2.5 22l4.6-1.2A9.97 9.97 0 0012.03 22C17.56 22 22 17.52 22 12S17.56 2 12.03 2zm5.82 14.12c-.24.68-1.42 1.3-1.97 1.38-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.38-5.15-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.59c.19 0 .44-.07.69.52.25.6.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.3.31-.13.61.18.3.78 1.29 1.68 2.09 1.16 1.03 2.13 1.35 2.43 1.5.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.84 2.07.99.3.15.5.23.58.35.08.13.08.73-.17 1.41z"/>
-            </svg>
-            <span>WhatsApp</span>
-          </a>
+          <span class="card-price">${formatINR(bike.price)}</span>
+          <a href="tel:${SHOP_PHONE}" class="view-deal-btn">View Deal &rsaquo;</a>
         </div>
       </div>
     `;
 
     card.querySelector('.fav-btn').addEventListener('click', e => toggleFavorite(bike.id, e));
-    card.querySelector('.wa-card-btn').addEventListener('click', e => e.stopPropagation());
     card.addEventListener('click', () => {
       playClickSound();
       triggerDirectCall();
@@ -557,20 +540,20 @@ const infoModalContent = document.getElementById('infoModalContent');
 const notifBadge = document.getElementById('notifBadge');
 
 function openNotificationsModal() {
-  infoModalTitle.textContent = '🔔 Latest Updates & Deals';
+  infoModalTitle.textContent = 'Showroom Stock Updates';
   infoModalContent.innerHTML = `
     <div class="notif-list">
       <div class="notif-item">
-        <strong>🔥 New Arrival: Hero Splendor Plus (2021)</strong>
-        <p>Only 35,000 km driven, UP 44 Sultanpur number — ₹ 65,000.</p>
+        <strong>Hero Splendor Plus (2021) — UP 44</strong>
+        <p>35,000 km driven, clear RC &amp; insurance. Test ride open at Victoria Manzil showroom.</p>
       </div>
       <div class="notif-item">
-        <strong>🎉 Free Helmet + RC Transfer Assistance</strong>
-        <p>Every bike purchase this week includes a complimentary ISI helmet.</p>
+        <strong>Challan &amp; Loan Status Verified</strong>
+        <p>Every bike in stock is checked for online e-challan and hypothecation before sale.</p>
       </div>
       <div class="notif-item">
-        <strong>💸 Instant Cash for Your Old Bike</strong>
-        <p>Bring your old bike to Ikrar Bike Point for spot valuation &amp; payment.</p>
+        <strong>Old Bike Exchange Available</strong>
+        <p>Bring your current bike with RC to Ikrar Bike Point, Sultanpur for same-day exchange.</p>
       </div>
     </div>
   `;

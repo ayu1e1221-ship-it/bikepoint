@@ -64,8 +64,8 @@ input {
   background: var(--bg-white);
   min-height: 100vh;
   position: relative;
-  padding-bottom: 74px;
-  box-shadow: 0 0 40px rgba(15, 23, 42, 0.16);
+  padding-bottom: 86px;
+  box-shadow: 0 0 40px rgba(15, 23, 42, 0.14);
 }
 
 /* ==================== TOP HEADER ==================== */
@@ -290,9 +290,9 @@ input {
 /* ==================== HERO SECTION ==================== */
 .hero-section {
   position: relative;
-  background: #101216;
+  background: #111318;
   overflow: hidden;
-  padding-bottom: 14px;
+  padding-bottom: 20px;
 }
 
 .hero-bg-wrap {
@@ -405,7 +405,7 @@ input {
 .hero-search-wrap {
   position: relative;
   z-index: 5;
-  margin: -24px 12px 12px;
+  margin: -24px 16px 16px;
 }
 
 .search-bar {
@@ -479,8 +479,8 @@ input {
 .quick-cards-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  padding: 0 12px;
+  gap: 12px;
+  padding: 0 16px;
 }
 
 .quick-card {
@@ -488,20 +488,24 @@ input {
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.65);
   border-radius: 16px;
-  padding: 8px 10px 8px 6px;
+  padding: 10px 10px 10px 8px;
   cursor: pointer;
   text-align: left;
   text-decoration: none;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
   overflow: hidden;
 }
 
 .quick-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.36);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.quick-card:active {
+  transform: scale(0.98);
 }
 
 .quick-card-bike {
@@ -565,31 +569,18 @@ input {
   display: block;
   text-decoration: none;
   position: relative;
-  background: linear-gradient(90deg, #690000 0%, #c8102e 28%, #b91c1c 70%, #5c0000 100%);
-  border-top: 2px solid #facc15;
-  border-bottom: 2px solid #facc15;
-  padding: 10px 14px;
+  background: linear-gradient(90deg, #1e293b 0%, #7f1d1d 52%, #1e293b 100%);
+  border-top: 1px solid rgba(250, 204, 21, 0.4);
+  border-bottom: 1px solid rgba(250, 204, 21, 0.35);
+  padding: 12px 16px;
   cursor: pointer;
   overflow: hidden;
   user-select: none;
+  transition: filter 0.2s ease;
 }
 
-.top-deals-sparkle {
-  position: absolute;
-  top: 50%;
-  width: 70px;
-  height: 70px;
-  transform: translateY(-50%);
-  background: radial-gradient(circle, rgba(254, 240, 138, 0.55) 0%, rgba(254, 240, 138, 0) 70%);
-  pointer-events: none;
-}
-
-.left-sparkle {
-  left: -10px;
-}
-
-.right-sparkle {
-  right: -10px;
+.top-deals-banner:hover {
+  filter: brightness(1.06);
 }
 
 .top-deals-inner {
@@ -608,52 +599,44 @@ input {
   gap: 6px;
 }
 
-.trophy-icon {
-  font-size: 22px;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
-}
-
 .top-deals-title {
   font-family: 'Montserrat', sans-serif;
-  font-weight: 900;
-  font-style: italic;
-  font-size: 20px;
-  background: linear-gradient(180deg, #ffffff 10%, #fef08a 60%, #f59e0b 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.2px;
+  color: #fde047;
   white-space: nowrap;
 }
 
 .top-deals-divider {
-  color: rgba(255, 255, 255, 0.45);
-  font-size: 20px;
+  color: rgba(255, 255, 255, 0.32);
+  font-size: 16px;
   font-weight: 300;
 }
 
 .top-deals-right {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .top-deals-sub {
-  color: #ffffff;
-  font-size: 13.5px;
+  color: #f8fafc;
+  font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
 }
 
 .top-deals-chevrons {
   color: #fde047;
-  font-size: 22px;
-  font-weight: 900;
+  font-size: 20px;
+  font-weight: 700;
   line-height: 1;
 }
 
 /* ==================== SECTION HEADERS ==================== */
 .section-block {
-  padding: 14px 12px 10px;
+  padding: 22px 16px 18px;
   background: #ffffff;
 }
 
@@ -661,26 +644,27 @@ input {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
+  margin-bottom: 14px;
 }
 
 .section-title-group {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
 }
 
 .title-accent-bar {
-  width: 4.5px;
-  height: 20px;
+  width: 4px;
+  height: 22px;
   border-radius: 99px;
-  background: linear-gradient(180deg, #fb923c, #ea580c);
+  background: linear-gradient(180deg, #f97316, #c2410c);
 }
 
 .section-title {
   font-family: 'Montserrat', sans-serif;
   font-weight: 800;
-  font-size: 17px;
+  font-size: 18.5px;
+  letter-spacing: -0.25px;
   color: var(--text-navy);
 }
 
@@ -712,9 +696,9 @@ input {
 /* Category Filter Chips */
 .filter-chips {
   display: flex;
-  gap: 7px;
+  gap: 8px;
   overflow-x: auto;
-  padding-bottom: 10px;
+  padding-bottom: 14px;
   scrollbar-width: none;
 }
 
@@ -726,13 +710,13 @@ input {
   border: 1px solid var(--border-light);
   background: #f8fafc;
   color: #334155;
-  padding: 5px 12px;
+  padding: 7px 14px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
 .chip.active,
@@ -746,24 +730,29 @@ input {
 .vehicles-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
+  gap: 14px;
 }
 
 .vehicle-card {
   background: #ffffff;
   border: 1px solid #e2e8f0;
-  border-radius: var(--radius-card);
+  border-radius: 16px;
   overflow: hidden;
-  box-shadow: var(--shadow-card);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
   display: flex;
   flex-direction: column;
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
   cursor: pointer;
 }
 
 .vehicle-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12);
+  border-color: #cbd5e1;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
+}
+
+.vehicle-card:active {
+  transform: scale(0.985);
 }
 
 .card-media {
@@ -842,16 +831,17 @@ input {
 }
 
 .card-content {
-  padding: 8px 9px 9px;
+  padding: 11px 11px 12px;
   display: flex;
   flex-direction: column;
   flex: 1;
 }
 
 .card-title {
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 700;
   color: #0f172a;
+  letter-spacing: -0.15px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -860,23 +850,10 @@ input {
 .card-meta {
   display: flex;
   align-items: center;
-  gap: 5px;
-  margin-top: 3px;
-  font-size: 11px;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 12px;
   font-weight: 500;
-  color: #475569;
-  flex-wrap: wrap;
-}
-
-.meta-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-}
-
-.meta-item svg {
-  width: 12px;
-  height: 12px;
   color: #64748b;
 }
 
@@ -884,21 +861,63 @@ input {
   color: #cbd5e1;
 }
 
+.card-owner-row {
+  margin-top: 6px;
+}
+
+.owner-pill {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #15803d;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  line-height: 1.3;
+}
+
 .card-bottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 4px;
+  gap: 6px;
   margin-top: auto;
-  padding-top: 7px;
+  padding-top: 10px;
+  border-top: 1px solid #f1f5f9;
 }
 
 .card-price {
   font-family: 'Montserrat', sans-serif;
   font-weight: 800;
-  font-size: 14.5px;
-  color: var(--orange-deep);
+  font-size: 15.5px;
+  letter-spacing: -0.2px;
+  color: #c2410c;
   white-space: nowrap;
+}
+
+.view-deal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: transparent;
+  color: #0f172a;
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 2px;
+  border-radius: 6px;
+  white-space: nowrap;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.view-deal-btn:hover {
+  color: #ea580c;
+}
+
+.view-deal-btn:active {
+  transform: scale(0.96);
 }
 
 .wa-card-btn {
@@ -946,8 +965,10 @@ input {
 
 /* ==================== WHY CHOOSE US / HAPPY CUSTOMERS ==================== */
 .customers-section {
-  padding-top: 8px;
-  padding-bottom: 16px;
+  padding-top: 18px;
+  padding-bottom: 24px;
+  background: #f8fafc;
+  border-top: 1px solid #eef2f6;
 }
 
 .carousel-wrapper {
@@ -1076,45 +1097,129 @@ input {
   background: var(--orange-brand);
 }
 
-/* Compact Trust Highlights */
+/* Spacious Local Showroom Assurances (4 Trust Cards: 1-col on 393px mobile, 2x2 on laptop) */
 .trust-highlights {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-top: 12px;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 20px;
 }
 
 .trust-item {
-  background: #f8fafc;
+  background: #ffffff;
   border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 8px;
+  border-radius: 16px;
+  padding: 15px 16px;
   display: flex;
-  align-items: center;
-  gap: 6px;
+  align-items: flex-start;
+  gap: 14px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.trust-item:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07);
 }
 
 .trust-icon {
-  font-size: 18px;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
+  margin-top: 2px;
 }
 
-.trust-item strong {
+.trust-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.trust-icon-amber {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.trust-icon-emerald {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.trust-icon-sky {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.trust-icon-orange {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.trust-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.trust-copy strong {
   display: block;
-  font-size: 11px;
+  font-size: 14px;
+  font-weight: 700;
   color: var(--text-navy);
+  line-height: 1.3;
+  letter-spacing: -0.1px;
 }
 
-.trust-item p {
-  font-size: 9.5px;
+.trust-copy p {
+  font-size: 12.5px;
   color: var(--text-muted);
+  margin-top: 4px;
+  line-height: 1.48;
 }
 
-/* ==================== SULTANPUR SUNSET BANNER ==================== */
+.trust-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1px;
+  line-height: 1.3;
+}
+
+.badge-amber {
+  background: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+.badge-emerald {
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+.badge-sky {
+  background: #f0f9ff;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+}
+
+.badge-orange {
+  background: #fff7ed;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
+}
+
+/* ==================== SULTANPUR SHOWROOM BANNER ==================== */
 .sultanpur-footer-banner {
   position: relative;
-  min-height: 78px;
-  background: #140c05;
+  min-height: 92px;
+  background: #0f172a;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -1127,6 +1232,7 @@ input {
   height: 100%;
   object-fit: cover;
   object-position: center;
+  opacity: 0.45;
 }
 
 .sunset-overlay {
@@ -1134,10 +1240,9 @@ input {
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(0, 0, 0, 0.85) 0%,
-    rgba(0, 0, 0, 0.5) 45%,
-    rgba(120, 53, 15, 0.25) 75%,
-    rgba(0, 0, 0, 0.55) 100%
+    rgba(15, 23, 42, 0.92) 0%,
+    rgba(15, 23, 42, 0.72) 55%,
+    rgba(15, 23, 42, 0.55) 100%
   );
 }
 
@@ -1145,67 +1250,71 @@ input {
   position: relative;
   z-index: 2;
   width: 100%;
-  padding: 12px 14px;
+  padding: 18px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
 }
 
 .sunset-left {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .sunset-pin {
-  width: 30px;
-  height: 30px;
-  color: #fbbf24;
+  width: 26px;
+  height: 26px;
+  color: #f59e0b;
   flex-shrink: 0;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7));
 }
 
 .sunset-city {
   font-family: 'Montserrat', sans-serif;
   font-weight: 800;
-  font-size: 20px;
+  font-size: 17px;
   color: #ffffff;
-  line-height: 1.05;
+  line-height: 1.15;
 }
 
 .sunset-tagline {
   font-size: 11.5px;
-  font-style: italic;
-  font-weight: 600;
-  color: #fef3c7;
+  font-weight: 500;
+  color: #cbd5e1;
+  margin-top: 2px;
 }
 
 .contact-us-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%);
+  background: #ea580c;
   color: #ffffff;
   text-decoration: none;
-  border: 2px solid #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 999px;
-  padding: 8px 16px;
+  padding: 10px 16px;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
   white-space: nowrap;
-  transition: transform 0.15s;
+  transition: transform 0.2s ease, background 0.2s ease;
 }
 
 .contact-us-btn:hover {
-  transform: scale(1.03);
+  background: #f97316;
+  transform: translateY(-1px);
+}
+
+.contact-us-btn:active {
+  transform: scale(0.97);
 }
 
 .contact-us-btn svg {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
 }
 
 /* ==================== STICKY BOTTOM NAVIGATION ==================== */
@@ -1217,14 +1326,15 @@ input {
   will-change: transform;
   width: 100%;
   max-width: 980px;
-  height: 68px;
+  height: 74px;
   background: #ffffff;
   border-top: 1px solid #e2e8f0;
-  box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.1);
+  box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 6px 10px;
+  gap: 4px;
+  padding: 8px 12px;
   z-index: 70;
 }
 
@@ -1237,12 +1347,15 @@ input {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  color: #1e293b;
+  gap: 5px;
+  color: #475569;
   font-size: 11px;
   font-weight: 600;
+  letter-spacing: 0.1px;
   cursor: pointer;
   height: 100%;
+  padding-bottom: 4px;
+  transition: color 0.18s ease;
 }
 
 .nav-item.active {
@@ -1253,15 +1366,15 @@ input {
   content: '';
   position: absolute;
   bottom: 0;
-  width: 36px;
-  height: 3.5px;
+  width: 30px;
+  height: 3px;
   border-radius: 99px;
   background: var(--orange-brand);
 }
 
 .nav-icon {
-  width: 22px;
-  height: 22px;
+  width: 21px;
+  height: 21px;
 }
 
 .bell-wrap {
@@ -1297,64 +1410,55 @@ input {
   margin-left: 2px;
 }
 
-/* Signature Green Sell Your Bike CTA Button */
+/* Clean Refined Green Sell Bike CTA Button */
 .sell-bike-cta {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+  gap: 8px;
+  background: linear-gradient(180deg, #16a34a 0%, #15803d 100%);
   color: #ffffff;
-  border: 2px solid #bbf7d0;
-  border-radius: 999px;
-  padding: 7px 14px;
+  border: none;
+  border-radius: 12px;
+  padding: 9px 14px;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(22, 163, 74, 0.42);
+  box-shadow: 0 3px 10px rgba(22, 163, 74, 0.28);
   flex-shrink: 0;
-  transition: transform 0.15s;
+  transition: transform 0.18s ease, filter 0.18s ease;
 }
 
 .sell-bike-cta:hover {
-  transform: scale(1.03);
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.sell-bike-cta:active {
+  transform: scale(0.97);
 }
 
 .sell-bike-icon {
-  width: 26px;
-  height: 18px;
+  width: 22px;
+  height: 16px;
   flex-shrink: 0;
 }
 
 .sell-bike-text {
   text-align: left;
-  line-height: 1.1;
+  line-height: 1.15;
 }
 
 .sell-bike-text strong {
   display: block;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .sell-bike-text span {
   display: block;
-  font-size: 9.5px;
-  font-style: italic;
-  color: #fef08a;
-  font-weight: 600;
+  font-size: 10px;
+  color: #dcfce7;
+  font-weight: 500;
 }
-
-.cta-spark {
-  position: absolute;
-  width: 7px;
-  height: 2.5px;
-  background: #facc15;
-  border-radius: 99px;
-}
-
-.cta-spark.s1 { top: -4px; left: 8px; transform: rotate(-35deg); }
-.cta-spark.s2 { top: -4px; right: 8px; transform: rotate(35deg); }
-.cta-spark.s3 { bottom: -4px; left: 10px; transform: rotate(35deg); }
-.cta-spark.s4 { bottom: -4px; right: 10px; transform: rotate(-35deg); }
 
 @keyframes navMicroVibe {
   0%   { transform: translateX(0) scale(1); }
@@ -1847,11 +1951,16 @@ input {
   }
 
   .card-title {
-    font-size: 15px;
+    font-size: 15.5px;
   }
 
   .card-price {
-    font-size: 16.5px;
+    font-size: 18px;
+  }
+
+  .view-deal-btn {
+    font-size: 12px;
+    padding: 7px 13px;
   }
 
   .wa-card-btn {
@@ -1862,6 +1971,11 @@ input {
   .customer-card {
     flex: 0 0 31.5%;
     height: 165px;
+  }
+
+  .trust-highlights {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
   }
 
   .sultanpur-footer-banner {
@@ -1914,7 +2028,12 @@ input {
   }
 
   .card-price {
-    font-size: 13px;
+    font-size: 14px;
+  }
+
+  .view-deal-btn {
+    font-size: 10px;
+    padding: 5px 8px;
   }
 
   .wa-card-btn {
