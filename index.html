@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ikrar Bike Point — Sultanpur's Trusted Second Hand Bike Showroom</title>
+  <meta name="description" content="Sultanpur's Trusted Platform for Second Hand Bikes &amp; Scooters. Buy, Sell &amp; Exchange Verified Bikes at Best Price with Hassle Free Deal." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <!-- ==================== TOP HEADER ==================== -->
+    <header class="site-header">
+      <div class="header-left">
+        <!-- Custom Brand Logo (logo5.jpeg) + Bike Icon & Designed Brand Name -->
+        <a href="tel:7408120016" class="custom-header-logo" aria-label="Ikrar Bike Point - Call 7408120016">
+          <img src="logo5.jpeg" alt="Ikrar Bike Point Logo" class="header-logo-img" />
+          <div class="navbar-brand-text">
+            <div class="navbar-bike-icon" aria-hidden="true">
+              <svg viewBox="0 0 116 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="26" cy="25" r="8.5" stroke="#ffffff" stroke-width="2.6" />
+                <circle cx="26" cy="25" r="3.2" fill="#e61e25" />
+                <circle cx="88" cy="25" r="8.5" stroke="#ffffff" stroke-width="2.6" />
+                <circle cx="88" cy="25" r="3.2" fill="#e61e25" />
+                <path d="M26 25L40 13H61L77 9L88 25" stroke="#e61e25" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M36 11C46 5 61 5 73 10L83 6" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M46 24H69L75 15H50L46 24Z" fill="#e61e25" />
+                <path d="M10 16H29" stroke="#facc15" stroke-width="2" stroke-linecap="round" />
+                <path d="M4 21H21" stroke="#e61e25" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </div>
+            <span class="navbar-brand-main">IKRAR</span>
+            <span class="navbar-brand-sub">BIKE POINT</span>
+            <span class="navbar-brand-tag">BUY • SELL • EXCHANGE</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="header-right">
+        <!-- Location Selector -->
+        <div class="location-picker">
+          <button type="button" class="location-btn" id="locationBtn" aria-expanded="false" aria-haspopup="listbox">
+            <svg class="loc-pin-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+            </svg>
+            <span id="selectedLocation">Sultanpur, UP</span>
+            <svg class="loc-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/>
+            </svg>
+          </button>
+          <ul class="location-dropdown" id="locationDropdown" role="listbox">
+            <li role="option" data-loc="Sultanpur, UP" class="active">Sultanpur, UP (Main)</li>
+            <li role="option" data-loc="Civil Lines, Sultanpur">Civil Lines, Sultanpur</li>
+            <li role="option" data-loc="Amhat, Sultanpur">Amhat, Sultanpur</li>
+            <li role="option" data-loc="Kadipur, UP">Kadipur, UP</li>
+            <li role="option" data-loc="Lambhua, UP">Lambhua, UP</li>
+          </ul>
+        </div>
+
+        <!-- Hamburger Menu Button -->
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Open Navigation Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <!-- Subtle Curved Wave (Lahar) Bottom Border -->
+      <svg class="header-wave" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,0 L1440,0 L1440,18 C1260,18 1120,2 910,22 C710,42 540,68 300,66 C140,64 55,44 0,34 Z" fill="#0d0e12" />
+        <path d="M0,34 C55,44 140,64 300,66 C540,68 710,42 910,22 C1120,2 1260,18 1440,18" fill="none" stroke="rgba(250, 204, 21, 0.35)" stroke-width="1.5" />
+      </svg>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <main id="top">
+      <section class="hero-section">
+        <div class="hero-bg-wrap">
+          <video class="hero-bg-video" autoplay muted loop playsinline poster="assets/hero-banner.jpg">
+            <source src="video1.mp4" type="video/mp4" />
+          </video>
+          <div class="hero-sky-overlay"></div>
+          <div class="hero-road-fade"></div>
+        </div>
+
+        <div class="hero-content">
+          <p class="hero-eyebrow">Sultanpur's Trusted Platform</p>
+          <h1 class="hero-heading">
+            <span class="heading-dark">Second Hand</span>
+            <span class="heading-highlight">
+              <span class="text-red">Bikes</span>
+              <span class="text-navy">&amp;</span>
+              <span class="text-red">Scooters</span>
+            </span>
+          </h1>
+          <div class="hero-trust-strip">
+            <span>Best Price</span>
+            <span class="sep">|</span>
+            <span>Verified Bikes</span>
+            <span class="sep">|</span>
+            <span>Hassle Free Deal</span>
+          </div>
+        </div>
+
+        <!-- Search Bar Floating over Road -->
+        <div class="hero-search-wrap">
+          <form class="search-bar" id="searchForm" role="search">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <circle cx="11" cy="11" r="7.5" />
+              <path d="M20 20l-3.8-3.8" stroke-linecap="round" />
+            </svg>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search Bikes, Splendor, Pulsar, Activa..."
+              autocomplete="off"
+              aria-label="Search Bikes or Scooters"
+            />
+            <button type="button" id="clearSearchBtn" class="clear-search-btn" aria-label="Clear search" hidden>&times;</button>
+            <button type="submit" class="search-submit-btn">Search</button>
+          </form>
+        </div>
+
+        <!-- Quick Action Category Cards -->
+        <div class="quick-cards-grid">
+          <a href="tel:7408120016" class="quick-card quick-card-bike">
+            <div class="quick-card-img-wrap">
+              <img src="assets/bike-splendor.jpg" alt="Buy Second Hand Bike" />
+            </div>
+            <div class="quick-card-body">
+              <span class="quick-card-title">Buy<br />Bike</span>
+              <span class="quick-card-arrow" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg>
+              </span>
+            </div>
+          </a>
+
+          <a href="tel:7408120016" class="quick-card quick-card-scooty">
+            <div class="quick-card-img-wrap">
+              <img src="assets/buy-car.jpg" alt="Buy Second Hand Car" />
+            </div>
+            <div class="quick-card-body">
+              <span class="quick-card-title">Buy<br />Car</span>
+              <span class="quick-card-arrow" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg>
+              </span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- ==================== TOP DEALS RIBBON ==================== -->
+      <a href="tel:7408120016" class="top-deals-banner" id="topDealsBtn" aria-label="Call 7408120016 for Top Deals in Sultanpur">
+        <div class="top-deals-sparkle left-sparkle" aria-hidden="true"></div>
+        <div class="top-deals-inner">
+          <div class="top-deals-left">
+            <span class="trophy-icon" aria-hidden="true">🏆</span>
+            <span class="top-deals-title">Top Deals</span>
+          </div>
+          <span class="top-deals-divider" aria-hidden="true">|</span>
+          <div class="top-deals-right">
+            <span class="top-deals-sub">Best Deals in Sultanpur</span>
+            <span class="top-deals-chevrons" aria-hidden="true">&raquo;</span>
+          </div>
+        </div>
+        <div class="top-deals-sparkle right-sparkle" aria-hidden="true"></div>
+      </a>
+
+      <!-- ==================== LATEST BIKES SECTION ==================== -->
+      <section class="section-block latest-section" id="latestBikes">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="title-accent-bar"></span>
+            <h2 class="section-title" id="listingHeading">Latest Bikes</h2>
+          </div>
+          <button type="button" class="view-all-btn" id="viewAllBtn">
+            View All <span aria-hidden="true">&rsaquo;</span>
+          </button>
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div class="filter-chips" id="filterChips" role="tablist" aria-label="Filter bikes by category">
+          <button type="button" class="chip active" data-filter="all">All Bikes</button>
+          <button type="button" class="chip" data-filter="bike">Commuter</button>
+          <button type="button" class="chip" data-filter="sports">Sports &amp; Cruiser</button>
+          <button type="button" class="chip" data-filter="scooter">Scooters</button>
+          <button type="button" class="chip" data-filter="deal">🔥 Top Deals</button>
+        </div>
+
+        <!-- Bike Cards Grid (Rendered by app.js) -->
+        <div class="vehicles-grid" id="vehiclesGrid"></div>
+
+        <!-- Empty Search State -->
+        <div class="empty-state" id="emptyState" hidden>
+          <p>No bikes found matching your search.</p>
+          <button type="button" class="reset-filter-btn" id="resetFilterBtn">Show All Bikes</button>
+        </div>
+      </section>
+
+      <!-- ==================== WHY CHOOSE US / HAPPY CUSTOMERS ==================== -->
+      <section class="section-block customers-section" id="happyCustomers">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="title-accent-bar"></span>
+            <h2 class="section-title">Why Choose Us?</h2>
+          </div>
+          <span class="verified-count-pill">500+ Happy Riders</span>
+        </div>
+
+        <div class="carousel-wrapper">
+          <div class="customers-track" id="customersTrack">
+            <article class="customer-card">
+              <img src="assets/customer-real-1.jpg" alt="Happy Customer Delivery at Ikrar Bike Point" />
+              <div class="customer-badge">
+                <span class="check-circle">✓</span>
+                <span>Happy Customer</span>
+              </div>
+            </article>
+
+            <article class="customer-card">
+              <img src="assets/customer-real-2.jpg" alt="Happy Customers at Ikrar Bike Point Sultanpur" />
+              <div class="customer-badge">
+                <span class="check-circle">✓</span>
+                <span>Happy Customer</span>
+              </div>
+            </article>
+
+            <article class="customer-card">
+              <img src="assets/customer-real-3.jpg" alt="Verified Buyer at Ikrar Bike Point" />
+              <div class="customer-badge">
+                <span class="check-circle">✓</span>
+                <span>Happy Customer</span>
+              </div>
+            </article>
+
+            <article class="customer-card">
+              <img src="assets/customer-1.jpg" alt="Showroom Bike Delivery Sultanpur" />
+              <div class="customer-badge">
+                <span class="check-circle">✓</span>
+                <span>Verified Deal</span>
+              </div>
+            </article>
+
+            <article class="customer-card">
+              <img src="assets/customer-2.jpg" alt="Trusted Bike Buyer Sultanpur" />
+              <div class="customer-badge">
+                <span class="check-circle">✓</span>
+                <span>100% Verified RC</span>
+              </div>
+            </article>
+
+            <article class="customer-card">
+              <img src="assets/bike-splendor.jpg" alt="Hero Splendor Plus Delivery" />
+              <div class="customer-badge">
+                <span class="check-circle">✓</span>
+                <span>Splendor Delivered</span>
+              </div>
+            </article>
+
+            <article class="customer-card">
+              <img src="assets/bike-classic350.jpg" alt="Royal Enfield Classic 350 Delivery" />
+              <div class="customer-badge">
+                <span class="check-circle">✓</span>
+                <span>Best Price Deal</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="carousel-dots" id="carouselDots" aria-hidden="true">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+
+        <!-- Trust Highlights Bar -->
+        <div class="trust-highlights">
+          <div class="trust-item">
+            <span class="trust-icon">🛡️</span>
+            <div>
+              <strong>Verified Papers</strong>
+              <p>RC, Insurance &amp; NOC Ready</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon">🔧</span>
+            <div>
+              <strong>Engine Checked</strong>
+              <p>30-Point Quality Inspection</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon">💰</span>
+            <div>
+              <strong>Easy Exchange</strong>
+              <p>Instant Best Valuation</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SULTANPUR SUNSET CONTACT BANNER ==================== -->
+      <section class="sultanpur-footer-banner" id="contactBanner">
+        <img src="assets/sultanpur-sunset.jpg" alt="Sultanpur Skyline Sunset" class="sunset-bg-img" />
+        <div class="sunset-overlay"></div>
+        <div class="sunset-content">
+          <div class="sunset-left">
+            <svg class="sunset-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+            </svg>
+            <div>
+              <h3 class="sunset-city">Sultanpur</h3>
+              <p class="sunset-tagline">Drive Your Dream, Right Here!</p>
+            </div>
+          </div>
+          <a href="tel:7408120016" class="contact-us-btn" id="contactUsBtn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
+            </svg>
+            <span>Contact Us</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== STICKY BOTTOM NAVIGATION ==================== -->
+    <nav class="bottom-nav" aria-label="Main Navigation">
+      <button type="button" class="nav-item active" data-nav="home" id="navHome">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+        </svg>
+        <span>Home</span>
+      </button>
+
+      <button type="button" class="nav-item" data-nav="saved" id="navSaved">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M19 7c0-1.1-.9-2-2-2h-3v2h3v2.65L13.52 14H10V9H6c-2.21 0-4 1.79-4 4v3h2c0 1.66 1.34 3 3 3s3-1.34 3-3h4.48L19 10.35V7zM7 17c-.55 0-1-.45-1-1h2c0 .55-.45 1-1 1zm12-5c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 6c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/>
+        </svg>
+        <span>My Listings <em class="saved-count" id="savedCount" hidden>0</em></span>
+      </button>
+
+      <button type="button" class="nav-item" data-nav="notifications" id="navNotifications">
+        <div class="bell-wrap">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 22c1.1 0 2-.9 2-2h-4a2 2 0 002 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+          </svg>
+          <span class="notif-badge" id="notifBadge">3</span>
+        </div>
+        <span>Notifications</span>
+      </button>
+
+      <button type="button" class="sell-bike-cta" id="openSellModalBtn">
+        <span class="cta-spark s1" aria-hidden="true"></span>
+        <span class="cta-spark s2" aria-hidden="true"></span>
+        <span class="cta-spark s3" aria-hidden="true"></span>
+        <span class="cta-spark s4" aria-hidden="true"></span>
+        <svg class="sell-bike-icon" viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="7" cy="14" r="4.5"/>
+          <circle cx="25" cy="14" r="4.5"/>
+          <path d="M7 14l5-6h7l3 6M14 8l2-4h4M11 14h9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="sell-bike-text">
+          <strong>Sell Your Bike</strong>
+          <span>Quick &amp; Easy</span>
+        </div>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== SLIDE-OUT MENU DRAWER ==================== -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="side-drawer" id="sideDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-brand">IKRAR BIKE POINT</div>
+        <div class="drawer-sub">Sultanpur, Uttar Pradesh</div>
+      </div>
+      <button type="button" class="close-drawer-btn" id="closeDrawerBtn" aria-label="Close Menu">&times;</button>
+    </div>
+    <ul class="drawer-links">
+      <li><button type="button" data-drawer-action="home">🏠 Home</button></li>
+      <li><button type="button" data-drawer-action="bike">🏍️ Buy Second Hand Bikes</button></li>
+      <li><button type="button" data-drawer-action="scooter">🛵 Buy Second Hand Scooters</button></li>
+      <li><button type="button" data-drawer-action="deal">🏆 Top Deals in Sultanpur</button></li>
+      <li><button type="button" data-drawer-action="sell">💸 Sell / Exchange Your Bike</button></li>
+      <li><button type="button" data-drawer-action="customers">⭐ Happy Customers</button></li>
+      <li><button type="button" data-drawer-action="contact">📞 Contact Showroom</button></li>
+    </ul>
+    <div class="drawer-footer">
+      <p><strong>Showroom Address:</strong><br />Near Victoria Manzil, Sultanpur, UP 228001</p>
+      <p><strong>Timings:</strong> 9:30 AM – 8:30 PM (Open Daily)</p>
+    </div>
+  </aside>
+
+  <!-- ==================== BIKE DETAILS MODAL ==================== -->
+  <div class="modal-backdrop" id="bikeModalBackdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalBikeTitle">
+      <button type="button" class="modal-close" id="closeBikeModal" aria-label="Close">&times;</button>
+      <div class="modal-img-wrap">
+        <img id="modalBikeImg" src="" alt="" />
+        <span class="modal-status-badge">For Sale • Verified</span>
+      </div>
+      <div class="modal-body">
+        <div class="modal-top-row">
+          <h3 id="modalBikeTitle"></h3>
+          <div class="modal-price" id="modalBikePrice"></div>
+        </div>
+        <div class="modal-specs-grid" id="modalBikeSpecs"></div>
+        <p class="modal-desc" id="modalBikeDesc"></p>
+        <div class="modal-actions">
+          <a href="#" id="modalCallBtn" class="modal-btn call-btn">📞 Call Dealer</a>
+          <a href="#" id="modalWaBtn" target="_blank" rel="noopener" class="modal-btn wa-btn">💬 WhatsApp Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SELL YOUR BIKE MODAL ==================== -->
+  <div class="modal-backdrop" id="sellModalBackdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="sellModalTitle">
+      <button type="button" class="modal-close" id="closeSellModal" aria-label="Close">&times;</button>
+      <div class="modal-body">
+        <h3 id="sellModalTitle" class="modal-form-title">🏍️ Sell Your Bike — Quick &amp; Easy</h3>
+        <p class="modal-form-sub">Get instant best price offer in Sultanpur at Ikrar Bike Point.</p>
+        <form id="sellBikeForm" class="sell-form">
+          <label>
+            Bike Brand &amp; Model *
+            <input type="text" name="model" placeholder="e.g. Hero Splendor Plus / Pulsar 150" required />
+          </label>
+          <div class="form-row-2">
+            <label>
+              Model Year *
+              <input type="number" name="year" min="2008" max="2026" placeholder="2021" required />
+            </label>
+            <label>
+              KM Driven *
+              <input type="number" name="km" placeholder="25000" required />
+            </label>
+          </div>
+          <div class="form-row-2">
+            <label>
+              Expected Price (₹)
+              <input type="number" name="price" placeholder="55000" />
+            </label>
+            <label>
+              Your Mobile Number *
+              <input type="tel" name="phone" placeholder="98XXXXXXXX" required />
+            </label>
+          </div>
+          <button type="submit" class="submit-sell-btn">Send Details on WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== NOTIFICATIONS / CONTACT MODAL ==================== -->
+  <div class="modal-backdrop" id="infoModalBackdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+      <button type="button" class="modal-close" id="closeInfoModal" aria-label="Close">&times;</button>
+      <div class="modal-body">
+        <h3 id="infoModalTitle" class="modal-form-title"></h3>
+        <div id="infoModalContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
